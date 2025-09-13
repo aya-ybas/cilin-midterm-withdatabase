@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Endpoints Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 15px; margin: 5px; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>API Endpoints Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Registration Endpoint</h2>
+        <button onclick="testRegistration()">Test Registration</button>
+        <div id="registration-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Test Login Endpoint</h2>
+        <button onclick="testLogin()">Test Login</button>
+        <div id="login-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Test Session Check</h2>
+        <button onclick="testSession()">Test Session Check</button>
+        <div id="session-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Test Direct PHP Access</h2>
+        <button onclick="testDirectAccess()">Test Direct PHP Access</button>
+        <div id="direct-result"></div>
+    </div>
+
+    <script>
+        async function testRegistration() {
+            const resultDiv = document.getElementById('registration-result');
+            resultDiv.innerHTML = '<p class="info">Testing registration...</p>';
+            
+            const testData = {
+                username: 'testuser_' + Date.now(),
+                email: 'test' + Date.now() + '@example.com',
+                password: 'test123456',
+                full_name: 'Test User'
+            };
+            
+            try {
+                console.log('Sending registration request:', testData);
+                
+                const response = await fetch('auth/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Registration successful!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Registration failed: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Fetch error: ${error.message}</p>
+                    <p class="info">Check browser console for more details</p>
+                `;
+            }
+        }
+        
+        async function testLogin() {
+            const resultDiv = document.getElementById('login-result');
+            resultDiv.innerHTML = '<p class="info">Testing login...</p>';
+            
+            const loginData = {
+                username: 'demo_user',
+                password: 'password123'
+            };
+            
+            try {
+                const response = await fetch('auth/login.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(loginData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Login successful!</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Login failed: ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Fetch error: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testSession() {
+            const resultDiv = document.getElementById('session-result');
+            resultDiv.innerHTML = '<p class="info">Testing session check...</p>';
+            
+            try {
+                const response = await fetch('auth/check_session.php');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <p class="info">Session check result:</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Fetch error: ${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testDirectAccess() {
+            const resultDiv = document.getElementById('direct-result');
+            resultDiv.innerHTML = '<p class="info">Testing direct PHP access...</p>';
+            
+            try {
+                const response = await fetch('auth/register.php');
+                const text = await response.text();
+                
+                resultDiv.innerHTML = `
+                    <p class="info">Direct access result:</p>
+                    <pre>${text}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Direct access error: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

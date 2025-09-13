@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteIt - Your Personal Note Taking App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-sticky-note"></i>
+                    NoteIt
+                </h1>
+                <nav class="nav" id="main-nav" style="display: none;">
+                    <button class="nav-btn active" data-section="notes">
+                        <i class="fas fa-notes-medical"></i>
+                        My Notes
+                    </button>
+                    <button class="nav-btn" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        Profile
+                    </button>
+                    <button class="nav-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </nav>
+                <div class="auth-nav" id="auth-nav">
+                    <button class="btn btn-primary" id="login-btn">Login</button>
+                    <button class="btn btn-secondary" id="register-btn">Register</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Login to NoteIt</h3>
+                    <button class="close-btn" id="close-login-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username or Email</label>
+                        <input type="text" id="login-username" name="username" placeholder="Enter your username or email" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-login">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="register-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Account</h3>
+                    <button class="close-btn" id="close-register-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" name="username" placeholder="Choose a username" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email" placeholder="Enter your email address" required>
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-fullname">Full Name</label>
+                        <input type="text" id="register-fullname" name="full_name" placeholder="Enter your full name" required>
+                        <i class="fas fa-id-card input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="password" placeholder="Create a password" required>
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-register">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content" style="display: none;">
+            <!-- Notes Section -->
+            <section id="notes-section" class="content-section active">
+                <div class="section-header">
+                    <h2>My Notes</h2>
+                    <button class="btn btn-primary" id="add-note-btn">
+                        <i class="fas fa-plus"></i>
+                        Add New Note
+                    </button>
+                </div>
+
+                <!-- Add/Edit Note Modal -->
+                <div id="note-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="modal-title">Add New Note</h3>
+                            <button class="close-btn" id="close-modal">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <form id="note-form">
+                            <div class="form-group">
+                                <label for="note-title">Title</label>
+                                <input type="text" id="note-title" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="note-content">Content</label>
+                                <textarea id="note-content" name="content" rows="6" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="note-color">Color</label>
+                                <div class="color-picker">
+                                    <input type="radio" id="color-yellow" name="color" value="#fff3cd" checked>
+                                    <label for="color-yellow" class="color-option" style="background-color: #fff3cd;"></label>
+                                    
+                                    <input type="radio" id="color-blue" name="color" value="#d1ecf1">
+                                    <label for="color-blue" class="color-option" style="background-color: #d1ecf1;"></label>
+                                    
+                                    <input type="radio" id="color-green" name="color" value="#d4edda">
+                                    <label for="color-green" class="color-option" style="background-color: #d4edda;"></label>
+                                    
+                                    <input type="radio" id="color-pink" name="color" value="#f8d7da">
+                                    <label for="color-pink" class="color-option" style="background-color: #f8d7da;"></label>
+                                    
+                                    <input type="radio" id="color-purple" name="color" value="#e2e3f0">
+                                    <label for="color-purple" class="color-option" style="background-color: #e2e3f0;"></label>
+                                    
+                                    <input type="radio" id="color-orange" name="color" value="#ffeaa7">
+                                    <label for="color-orange" class="color-option" style="background-color: #ffeaa7;"></label>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancel-note">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Note</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Notes Grid -->
+                <div class="notes-grid" id="notes-grid">
+                    <!-- Notes will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="content-section">
+                <div class="section-header">
+                    <h2>My Profile</h2>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="user-name">Loading...</h3>
+                            <p id="user-email">Loading...</p>
+                            <p class="join-date">Member since: <span id="join-date">Loading...</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="total-notes">0</h4>
+                                <p>Total Notes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="notes-today">0</h4>
+                                <p>Notes Today</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4 id="colors-used">0</h4>
+                                <p>Colors Used</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" id="edit-profile-btn">
+                            <i class="fas fa-edit"></i>
+                            Edit Profile
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
